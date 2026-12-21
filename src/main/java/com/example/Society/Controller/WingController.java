@@ -28,14 +28,14 @@ public class WingController {
     }
 
     //Get All
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SOCIETY_ADMIN')")
     @GetMapping
     public List<WingResponseDTO> getAll() {
         return service.getAll();
     }
 
     //Get By ID
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SOCIETY_ADMIN')")
     @GetMapping("/{id}")
     public WingResponseDTO getById(@PathVariable Long id){
         return service.getById(id);

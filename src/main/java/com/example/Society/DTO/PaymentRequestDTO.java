@@ -9,13 +9,14 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Getter
 @Setter
 public class PaymentRequestDTO {
 
     @NotNull
-    private Long maintenanceId;
+    private Long flatId;
 
     @NotNull
     @DecimalMin(value = "0.01")
@@ -29,4 +30,7 @@ public class PaymentRequestDTO {
 
     @Size(max = 500)
     private String remarks;
+
+    @NotNull(message = "Payment date is required")
+    private LocalDate paymentDate;
 }

@@ -28,21 +28,21 @@ public class FlatController {
     }
 
     //Get all flats
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SOCIETY_ADMIN')")
     @GetMapping
     public List<FlatResponseDTO> getAllFlats() {
         return flatService.getAllFlats();
     }
 
     //Get flat by id
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SOCIETY_ADMIN')")
     @GetMapping("/{flatId}")
     public FlatResponseDTO getFlatById(@PathVariable Long flatId) {
         return flatService.getFlatById(flatId);
     }
 
     //Get flats by wing
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SOCIETY_ADMIN')")
     @GetMapping("/wing/{wingId}")
     public List<FlatResponseDTO> getFlatsByWingId(@PathVariable Long wingId) {
         return flatService.getFlatsByWing(wingId);

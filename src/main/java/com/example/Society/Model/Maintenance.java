@@ -1,5 +1,6 @@
 package com.example.Society.Model;
 
+import com.example.Society.Config.MaintenanceApprovalStatus;
 import com.example.Society.Config.MaintenanceStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -57,5 +58,27 @@ public class Maintenance extends BaseModel {
         this.lateFee = BigDecimal.ZERO;
         this.maintenanceStatus = MaintenanceStatus.GENERATED;
     }
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private MaintenanceApprovalStatus approvalStatus = MaintenanceApprovalStatus.DRAFT;
+
+    private String generatedBy;
+    private String submittedBy;
+    private String approvedBy;
+
+    private LocalDateTime submittedAt;
+    private LocalDateTime approvedAt;
+
+    @Column(length = 500)
+    private String rejectionReason;
+
+    private String rejectedBy;
+
+    private LocalDateTime rejectedAt;
+
+    private String publishedBy;
+
+    private LocalDateTime publishedAt;
 
 }

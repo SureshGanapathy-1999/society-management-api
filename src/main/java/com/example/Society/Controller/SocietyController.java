@@ -27,14 +27,14 @@ public class SocietyController {
     }
 
     //GetALL Societies
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SOCIETY_ADMIN')")
     @GetMapping
     public List<SocietyResponseDTO> getAll() {
         return service.getAll();
     }
 
     //GetBy ID
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SOCIETY_ADMIN')")
     @GetMapping("/{id}")
     public SocietyResponseDTO getById(@PathVariable long id){
         return service.findById(id);

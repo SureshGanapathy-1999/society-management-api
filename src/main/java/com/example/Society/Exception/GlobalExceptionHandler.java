@@ -55,12 +55,21 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<ErrorResponseJson> handleDataIntegrityViolationException(DataIntegrityViolationException exception,  HttpServletRequest request) {
+    public ResponseEntity<ErrorResponseJson> handleDataIntegrityViolationException
+            (DataIntegrityViolationException exception,  HttpServletRequest request) {
+
+        String message = "This request conflicts with existing data or a database constraint";
+
+        String databaseMessage = exception.getMostSpecificCause().getMessage();
+
+        if(databaseMessage != null && databaseMessage.contains("idx_payment_transaction_ref_unique")){
+            message = "This transaction reference is already recorded";
+        }
 
         ErrorResponseJson responseJson = new ErrorResponseJson(
                 HttpStatus.CONFLICT.value(),
                 HttpStatus.CONFLICT.getReasonPhrase(),
-                "The request conflicts with existing data or a database constraint.",
+                message,
                 request.getRequestURI()
         );
 

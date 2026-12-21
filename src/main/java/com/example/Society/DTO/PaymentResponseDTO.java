@@ -2,6 +2,7 @@ package com.example.Society.DTO;
 
 import com.example.Society.Config.PaymentMode;
 import com.example.Society.Config.PaymentStatus;
+import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -13,11 +14,7 @@ import java.time.LocalDateTime;
 public class PaymentResponseDTO {
 
     private Long id;
-    private Long maintenanceId;
-    private String billNumber;
     private Long flatId;
-    private Integer billMonth;
-    private Integer billYear;
 
     private BigDecimal amountPaid;
     private LocalDateTime paymentDate;
@@ -29,4 +26,6 @@ public class PaymentResponseDTO {
     private String remarks;
     private String receivedBy;
     private LocalDateTime createdAt;
+
+    private List<PaymentAllocationResponseDTO> allocations;
 }

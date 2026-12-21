@@ -8,10 +8,12 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Repository
-
 public interface PaymentAllocationRepository extends JpaRepository<PaymentAllocation, Long> {
+
     @Query("""
         SELECT SUM(pa.amountAllocated)
         FROM PaymentAllocation pa
@@ -22,4 +24,24 @@ public interface PaymentAllocationRepository extends JpaRepository<PaymentAlloca
             @Param("maintenanceId") Long maintenanceId,
             @Param("paymentStatus") PaymentStatus paymentStatus
     );
+
+    @Query("""
+        SELECT SUM(pa.amountAllocated)
+        FROM PaymentAllocation pa
+        WHERE pa.maintenance.id = :maintenanceId
+        AND pa.payment.paymentStatus = :paymentStatus
+        AND pa.payment.paymentDate < :cutoffDateTime
+        """)
+    BigDecimal sumAllocatedAmountBeforeDate(
+            @Param("maintenanceId") Long maintenanceId,
+            @Param("paymentStatus") PaymentStatus paymentStatus,
+            @Param("cutoffDateTime") LocalDateTime cutoffDateTime
+    );
+
+    List<PaymentAllocation> findByMaintenanceIdAndPaymentPaymentStatusOrderByPaymentPaymentDateAsc(
+            Long maintenanceId,
+            PaymentStatus paymentStatus
+    );
+
+    List<PaymentAllocation> findByPaymentId(Long paymentId);
 }

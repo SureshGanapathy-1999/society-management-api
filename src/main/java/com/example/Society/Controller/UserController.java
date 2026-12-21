@@ -22,6 +22,7 @@ public class UserController {
     // Create new User
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public UserResponseDTO createUser( @Valid @RequestBody UserRequestDTO userRequestDTO) {
         return userService.createUser(userRequestDTO);
     }

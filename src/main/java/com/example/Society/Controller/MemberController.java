@@ -26,14 +26,14 @@ public class MemberController {
     }
 
     //Get All Members
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SOCIETY_ADMIN')")
     @GetMapping
     public List<MemberResponseDTO> getAllMembers() {
         return memberService.getAllMembers();
     }
 
     //Get Member by ID
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SOCIETY_ADMIN')")
     @GetMapping("/{memberId}")
     public MemberResponseDTO getMemberById(@PathVariable Long memberId) {
         return memberService.getMemberByID(memberId);
@@ -54,7 +54,7 @@ public class MemberController {
     }
 
     // Get Member By Flat
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SOCIETY_ADMIN')")
     @GetMapping("/flat/{flatId}")
     public MemberResponseDTO getMemberByFlat(@PathVariable Long flatId) {
         return memberService.getMemberByFlat(flatId);
